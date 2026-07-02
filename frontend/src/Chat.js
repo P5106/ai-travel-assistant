@@ -14,7 +14,7 @@ function Chat() {
     setMessage("");
 
     try {
-      const res = await axios.post("http://localhost:5000/chat", {
+      const res = await axios.post("/chat", {
         message: userMsg
       });
 
@@ -33,7 +33,6 @@ function Chat() {
 
   return (
     <div className="chat-container">
-
       <div className="chat-box">
         {chat.map((msg, index) => (
           <div key={index} className={msg.type}>
@@ -50,7 +49,6 @@ function Chat() {
         />
         <button onClick={sendMessage}>Send</button>
       </div>
-
     </div>
   );
 }
